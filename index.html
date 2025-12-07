@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Royal Racing Exotic | Bike Life · Street Racing Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Royal Racing Exotic - comunidad de motos y racing lifestyle. Rides, eventos, contenido, merch y cultura biker con estilo street y exótico.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050508;
+      --bg-soft: #0b0b11;
+      --bg-card: #101018;
+      --accent: #ff1734;       /* rojo racing */
+      --accent-soft: #ff4b5c;
+      --accent-dark: #b3081f;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(0,0,0,0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020108 50%, #020106 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7), transparent);
+      border-bottom: 1px solid rgba(31,41,55,0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: conic-gradient(from 210deg, #ff1734, #facc15, #ff1734);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.9);
+      border: 1px solid rgba(248,250,252,0.9);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 2px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-soft);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent);
+      color: #020617;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.9);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e4e4e7;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 40px 0 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(239,68,68,0.25), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(59,130,246,0.12), transparent 50%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--accent-soft);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(75,85,99,0.9);
+      background: rgba(15,23,42,0.9);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .tag strong {
+      color: var(--accent-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff4b5c, #ff1734, #b3081f);
+      color: #f9fafb;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.9);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 55px rgba(0,0,0,1);
+    }
+
+    .btn-outline {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      background: rgba(3,7,18,0.9);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-card {
+      border-radius: 22px;
+      background: radial-gradient(circle at top, #111827 0, #020617 60%, #020617 100%);
+      border: 1px solid rgba(75,85,99,0.9);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(135deg, rgba(248,250,252,0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.6);
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge span {
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+    .hero-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-text {
+      font-size: 0.84rem;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-specs div {
+      background: rgba(15,23,42,0.9);
+      border-radius: 10px;
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 7px 8px;
+    }
+
+    .hero-specs strong {
+      color: var(--accent-soft);
+    }
+
+    .hero-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 34px 0 38px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .section-title span {
+      color: var(--accent-soft);
+    }
+
+    /* FEATURES */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #111827 0, #020617 60%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 14px 14px 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .card-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* GALERÍA RACING */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .gallery-main,
+    .gallery-side {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: #020617;
+      border: 1px solid #27272a;
+      min-height: 210px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.95);
+    }
+
+    .gallery-main {
+      background-image: url("https://images.pexels.com/photos/1136575/pexels-photo-1136575.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-side {
+      background-image: url("https://images.pexels.com/photos/1313241/pexels-photo-1313241.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent 60%);
+      padding: 14px;
+      display: flex;
+      align-items: flex-end;
+      color: #f9fafb;
+      font-size: 0.84rem;
+    }
+
+    .gallery-overlay span {
+      color: var(--accent-soft);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* EVENTOS */
+    .events-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .timeline {
+      border-radius: var(--radius);
+      border: 1px solid #27272a;
+      padding: 14px 16px;
+      background: radial-gradient(circle at top, #0b0f19 0, #020617 70%);
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(239,68,68,0.25);
+    }
+
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 14px;
+      bottom: -8px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(148,163,184,0.6), transparent);
+    }
+
+    .timeline-item:last-child::after {
+      display: none;
+    }
+
+    .timeline-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+    }
+
+    .timeline-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 2px 0 2px;
+    }
+
+    .timeline-note {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .events-card {
+      border-radius: var(--radius);
+      border: 1px solid #27272a;
+      padding: 14px 14px 16px;
+      background: linear-gradient(145deg, #020617, #0b0f19);
+      box-shadow: var(--shadow);
+      font-size: 0.84rem;
+    }
+
+    .events-card h3 {
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .events-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .events-list strong {
+      color: var(--accent-soft);
+    }
+
+    /* CONTACTO */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: radial-gradient(circle at top, #0b0f19 0, #020617 70%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .contact-box p {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .contact-box strong {
+      color: var(--accent-soft);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+    }
+
+    .social-row a {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      color: var(--accent-soft);
+    }
+
+    .map-placeholder {
+      border-radius: var(--radius);
+      border: 1px solid #27272a;
+      background: radial-gradient(circle at top, #111827 0, #020617 70%);
+      box-shadow: var(--shadow);
+      min-height: 210px;
+      padding: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .map-placeholder h3 {
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+      color: var(--accent-soft);
+    }
+
+    .map-small {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #27272a;
+      height: 120px;
+      background: #020617;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(31,41,55,0.9);
+      padding: 16px 0 18px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: radial-gradient(circle at top, #020617 0, #020106 40%, #020106 100%);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-soft);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .events-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 60px;
+        background: #020617;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 18px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      .btn-nav {
+        width: 100%;
+        text-align: center;
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-mark">R</div>
+        <div class="brand">
+          <div class="brand-title">Royal Racing Exotic</div>
+          <div class="brand-sub">Bike Life · Street Racing Style</div>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#crew">Crew</a>
+        <a href="#galeria">Media</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contacto">Contacto</a>
+        <!-- Cambia el número por el real -->
+        <button class="btn-nav" onclick="window.location.href='https://wa.me/521000000000'">
+          Contacto • WhatsApp
+        </button>
+      </div>
+
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">Bike life · Racing · Exotic Vibes</div>
+          <h1 class="hero-title">
+            Race <span>Baby</span>.<br>
+            Royal Racing <span>Exotic</span>.
+          </h1>
+          <p class="hero-subtitle">
+            Comunidad, estilo y velocidad. Royal Racing Exotic es más que motos:
+            es un movimiento para quienes viven la calle, los rides nocturnos y el
+            estilo exótico en cada detalle.
+          </p>
+
+          <div class="hero-meta">
+            <div class="tag">STREET RIDES</div>
+            <div class="tag">EXOTIC BIKES</div>
+            <div class="tag">MERCH · MEDIA</div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="window.location.href='https://wa.me/521000000000'">
+              🔥 Quiero colaborar
+            </button>
+            <button class="btn-outline" onclick="window.open('https://instagram.com','_blank')">
+              📷 Ver Instagram
+            </button>
+          </div>
+
+          <p class="hero-note">
+            Página demo no oficial, diseñada para mostrar cómo podría lucir el sitio web oficial de una marca como Royal Racing Exotic.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-badge">
+              ⛓ Street Racing · <span>Exotic Club</span>
+            </div>
+            <h3 class="hero-card-title">Rides, contenido y cultura racing.</h3>
+            <p class="hero-card-text">
+              Piezas exóticas, motos modificadas, noches de ciudad, reels, fotos y
+              la vibra de una crew que se toma en serio el estilo sobre ruedas.
+            </p>
+            <div class="hero-specs">
+              <div>
+                <strong>Zona:</strong><br>
+                Tijuana · Baja California
+              </div>
+              <div>
+                <strong>Enfoque:</strong><br>
+                Racing · Lifestyle · Media
+              </div>
+              <div>
+                <strong>Contenido:</strong><br>
+                Reels, fotos, meetups, collabs
+              </div>
+              <div>
+                <strong>Potencial:</strong><br>
+                Merch, eventos, brand deals
+              </div>
+            </div>
+            <p class="hero-status">
+              Esta web puede crecer a catálogo de merch, sección de sponsors, agenda de eventos y más.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREW / EXPERIENCIA -->
+  <section id="crew">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">La Crew</div>
+        <h2 class="section-title">Racing, calle y <span>actitud exótica</span>.</h2>
+        <p class="section-sub">
+          Pensado para una marca que mezcla motos, estilo racing y estética exótica.  
+          Este espacio puede contar la historia del proyecto, la visión, los valores
+          y el tipo de contenido y experiencias que ofrecen.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">🏁</div>
+          <h3 class="card-title">Racing Vibes</h3>
+          <p class="card-text">
+            Visuales, reels y fotos con energía de pista: aceleración, curvas, tomas nocturnas
+            y todo lo que transmite velocidad y adrenalina.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">👑</div>
+          <h3 class="card-title">Estilo Royal</h3>
+          <p class="card-text">
+            Identidad visual marcada: colores, logos, outfits y detalles que hacen que
+            el nombre “Royal” se sienta premium y diferente.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧨</div>
+          <h3 class="card-title">Exotic Energy</h3>
+          <p class="card-text">
+            Motos exóticas, modificaciones, wraps, iluminación y presencia: contenido
+            que llama la atención y se queda en la memoria.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Media</div>
+        <h2 class="section-title">La ciudad, la noche y <span>las máquinas</span>.</h2>
+        <p class="section-sub">
+          Aquí puedes conectar las mejores fotos y videos del Instagram oficial, o subir
+          contenido exclusivo para la web: sesiones, collabs y recap de eventos.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-main">
+          <div class="gallery-overlay">
+            <div>
+              <span>Rides nocturnos</span><br>
+              Luces, ciudad y motores al límite: el escenario perfecto para el contenido de la crew.
+            </div>
+          </div>
+        </div>
+        <div class="gallery-side">
+          <div class="gallery-overlay">
+            <div>
+              <span>Detalles exóticos</span><br>
+              Tomas close-up de motos, piezas, escapes, luces y todo lo que hace única a cada máquina.
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-note" style="margin-top:10px;">
+        *Reemplaza estas imágenes por fotos reales de Royal Racing Exotic para presentar la web con identidad auténtica.
+      </p>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section id="eventos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Eventos</div>
+        <h2 class="section-title">Rides, meets y <span>colaboraciones</span>.</h2>
+        <p class="section-sub">
+          Esta sección está pensada para anunciar próximos eventos, meetups, salidas o proyectos
+          especiales de la marca: desde rodadas hasta lanzamientos de merch.
+        </p>
+      </div>
+
+      <div class="events-grid">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-tag">PRÓXIMO MEET</div>
+            <div class="timeline-title">Ride nocturno · Zona Río</div>
+            <div class="timeline-note">
+              Punto de reunión, hora, reglas básicas y qué esperar. Perfecto para publicar detalles
+              de cada evento oficial.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-tag">COLLAB</div>
+            <div class="timeline-title">Sesión de fotos con marca invitada</div>
+            <div class="timeline-note">
+              Espacio para marcas de ropa, cascos, accesorios o fotógrafos que colaboren con el proyecto.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-tag">RECAP</div>
+            <div class="timeline-title">Recap del último meet</div>
+            <div class="timeline-note">
+              Link a galería, reels destacados y agradecimientos. Hace que la comunidad se vea y se sienta parte del movimiento.
+            </div>
+          </div>
+        </div>
+
+        <div class="events-card">
+          <h3>Qué se puede hacer con esta web</h3>
+          <ul class="events-list">
+            <li><strong>• Agenda de eventos:</strong> publicar próximos rides y meets.</li>
+            <li><strong>• Registro:</strong> formulario simple para confirmar asistencia.</li>
+            <li><strong>• Sponsors:</strong> sección para marcas que apoyen al proyecto.</li>
+            <li><strong>• Merch:</strong> catálogo de playeras, hoodies, stickers y más.</li>
+            <li><strong>• Media hub:</strong> organizar reels/fotos por evento o temporada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Contacto</div>
+        <h2 class="section-title">Collabs, proyectos y <span>negocios</span>.</h2>
+        <p class="section-sub">
+          Ideal para marcas, fotógrafos, riders y negocios que quieran colaborar. Aquí puedes centralizar
+          todo el contacto oficial: WhatsApp, Instagram y correo.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <p><strong>Nombre del proyecto:</strong> Royal Racing Exotic</p>
+          <p><strong>Zona:</strong> Tijuana, Baja California · MX</p>
+          <p><strong>Enfoque:</strong> Contenido, rides, estilo exótico y cultura racing.</p>
+
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/521000000000" target="_blank">+52 1 000 000 0000</a> (sustituir por número real)</p>
+          <p><strong>Instagram:</strong> <a href="https://instagram.com" target="_blank">@royalracingexotic</a> (ajustar al usuario correcto)</p>
+          <p><strong>Correo:</strong> contacto@royalracingexotic.com (ejemplo para la versión con dominio propio)</p>
+
+          <div class="contact-actions">
+            <button class="btn-primary" onclick="window.location.href='https://wa.me/521000000000'">
+              💬 Enviar mensaje
+            </button>
+            <button class="btn-outline" onclick="window.open('https://instagram.com','_blank')">
+              📷 Abrir Instagram
+            </button>
+          </div>
+
+          <div class="social-row">
+            <span>También puedes agregar:</span>
+            <a href="#">YouTube</a>
+            <a href="#">TikTok</a>
+            <a href="#">Facebook</a>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div>
+            <h3>Ubicación / base</h3>
+            <p>
+              Si el proyecto tiene punto de reunión frecuente (gasolinera, plaza, taller o ciudad),
+              aquí se describe y se puede integrar un mapa embebido.
+            </p>
+          </div>
+          <div class="map-small">
+            <!-- Este iframe se puede cambiar por la ubicación real -->
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.7!2d-117.0!3d32.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span>Demo © <span id="year"></span> · Concepto web para una marca de estilo Royal Racing Exotic.</span>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#crew">Crew</a>
+        <a href="#galeria">Media</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Año dinámico
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Menú móvil
+  const navToggle = document.getElementById("navToggle");
+  const navLinks  = document.getElementById("navLinks");
+  navToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+</script>
+</body>
+</html>
